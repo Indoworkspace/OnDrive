@@ -13,9 +13,9 @@ OnDrive/
 │   ├── 404.html                  <- shown for any missing URL
 │   ├── robots.txt                <- tells search engines what to crawl
 │   ├── sitemap.xml               <- list of pages, for search engines
-│   └── authentication/           <- sign in and account creation
-│       ├── login.html            <- Sign in page
-│       └── signup.html           <- Create account page
+│   └── auth/                     <- sign in and account creation
+│       ├── login/index.html      <- Sign in page      -> /auth/login/
+│       └── signup/index.html     <- Create account page -> /auth/signup/
 │
 ├── native/                       <- the native (Android) app code
 │
