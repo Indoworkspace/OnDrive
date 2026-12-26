@@ -31,3 +31,5 @@ jobs:
           path: web/landing
       - id: deployment
         uses: actions/deploy-pages@v4
+
+# Trigger: redeploy after switching Pages source to GitHub Actions
