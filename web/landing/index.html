@@ -204,6 +204,12 @@ h2{font-family:var(--font-display);font-weight:700;font-size:clamp(27px,3.4vw,38
 .appcard__name{font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--navy);line-height:1.15;letter-spacing:-0.2px}
 .appcard__desc{font-size:14.7px;color:var(--text-2);margin:0;flex-grow:1}
 
+/* ---------- ABOUT ---------- */
+.aboutcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:34px 32px;box-shadow:var(--shadow-sm)}
+.aboutcard p{color:var(--text-2);font-size:15.5px;margin:0 0 14px;max-width:70ch}
+.aboutcard p:last-child{margin-bottom:0}
+.aboutcard a{font-weight:600}
+
 /* ---------- CONTACT ---------- */
 .contact{background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .contact__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -283,7 +289,7 @@ footer{background:var(--navy);color:#a9b7cd;padding:44px 0 30px}
     <nav class="nav__links">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
-      <a href="#about">Company</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn--primary btn--sm" href="#contact">Get in touch</a>
@@ -298,8 +304,8 @@ footer{background:var(--navy);color:#a9b7cd;padding:44px 0 30px}
         <h1 class="reveal" style="--i:1">Your files, in <em>one place</em>.</h1>
         <p class="hero__lead reveal" style="--i:2">OnDrive is cloud storage from Indo Workspace. Keep your files and folders together, and pick them up from wherever you are.</p>
         <div class="hero__cta reveal" style="--i:3">
-          <a class="btn btn--gold" href="#features">See what's inside</a>
-          <a class="btn btn--ghost" href="#contact">Talk to us</a>
+          <a class="btn btn--gold" href="#contact">Create account</a>
+          <a class="btn btn--ghost" href="#contact">Sign in</a>
         </div>
         <div class="hero__meta reveal" style="--i:4">
           <span class="pill"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Cloud storage</span>
@@ -337,9 +343,7 @@ footer{background:var(--navy);color:#a9b7cd;padding:44px 0 30px}
   <section class="trust">
     <div class="wrap trust__inner">
       <div class="trust__item"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V7l6-4 6 4v14M10 21v-5h4v5"/></svg><span><b>Indo Workspace</b> — parent company</span></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span><b>MSME</b> registered enterprise</span></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg><span><b>indoworkspace.in</b> — our main domain</span></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg><span><b>Pure Indian</b> startup</span></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span><b>OnDrive</b> — child company</span></div>
     </div>
   </section>
 
@@ -406,32 +410,13 @@ footer{background:var(--navy);color:#a9b7cd;padding:44px 0 30px}
   <section class="sec sec--tight" id="about">
     <div class="wrap">
       <div class="sec-head sec-head--center">
-        <div class="kicker">The company</div>
-        <h2>About Indo Workspace</h2>
-        <p>A product company built for the long run, with India at the centre of everything we make.</p>
+        <div class="kicker">About OnDrive</div>
+        <h2>About OnDrive</h2>
+        <p>Cloud storage from Indo Workspace, for the files and folders you use every day.</p>
       </div>
-      <div class="apps-grid apps-grid--3">
-        <div class="appcard reveal" style="--i:0">
-          <div class="appcard__head">
-            <span class="appcard__icon">01</span>
-            <span><span class="appcard__name">Vision &amp; Purpose</span></span>
-          </div>
-          <p class="appcard__desc">Indo Workspace is a registered MSME and pure-play Indian product company. It is registered in Mandya, Karnataka, and is built and run from Bengaluru. We design, build and operate our own software.</p>
-        </div>
-        <div class="appcard reveal" style="--i:1">
-          <div class="appcard__head">
-            <span class="appcard__icon">02</span>
-            <span><span class="appcard__name">Engineering &amp; Cloud Core</span></span>
-          </div>
-          <p class="appcard__desc">Every product we ship is built and run by us — no white-labelling, no reselling. We write the app, we run the service, and we answer the support mail ourselves. A feature goes on the page only when it is live for everyone, never when it is merely planned.</p>
-        </div>
-        <div class="appcard reveal" style="--i:2">
-          <div class="appcard__head">
-            <span class="appcard__icon">03</span>
-            <span><span class="appcard__name">Standards &amp; Governance</span></span>
-          </div>
-          <p class="appcard__desc">We are a registered MSME. We do not sell your data. Every app we ship states plainly what it stores, where it is stored and how to delete it — and the delete really deletes.</p>
-        </div>
+      <div class="aboutcard reveal">
+        <p>OnDrive is cloud storage from Indo Workspace. It keeps your files and folders in one place and in step across your devices — the file you save on one is the file you open on the next.</p>
+        <p>OnDrive is built and run by Indo Workspace, an Indian product company registered in Mandya, Karnataka and run from Bengaluru. More about the company at <a href="https://indoworkspace.in/">indoworkspace.in</a>.</p>
       </div>
     </div>
   </section>
@@ -472,7 +457,7 @@ footer{background:var(--navy);color:#a9b7cd;padding:44px 0 30px}
       <div class="foot__links">
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
-        <a href="#about">Company</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="mailto:contact@indoworkspace.in">contact@indoworkspace.in</a>
       </div>
