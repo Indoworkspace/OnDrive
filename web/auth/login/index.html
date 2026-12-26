@@ -1,89 +1,117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in · OnDrive</title>
-<meta name="description" content="Sign in to OnDrive.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a3d8a'/%3E%3Cpath d='M9 20.5a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.4A3.6 3.6 0 0 1 22.4 20.5z' fill='%23ef7f18'/%3E%3C/svg%3E">
+<meta charset="UTF-8" />
+<meta name="referrer" content="no-referrer" />
+<meta name="robots" content="noindex" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a3d8a" />
+<meta name="color-scheme" content="light dark" />
+<title>Sign in — OnDrive</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a3d8a'/%3E%3Cpath d='M9 20.5a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.4A3.6 3.6 0 0 1 22.4 20.5z' fill='%23ef7f18'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-:root{--navy:#0a3d8a;--kesari:#ef7f18;--bg:#f7f5f0;--surface:#fff;--text:#121b2e;--muted:#5b6478;--border:#e3e8f0;--danger:#c0392b}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);display:grid;place-items:center;padding:24px}
-.card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 26px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--navy);text-decoration:none;margin-bottom:22px}
-h1{font-size:24px;margin:0 0 4px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
-label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-input{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:#fff;color:var(--text)}
-input:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
-.field{margin-bottom:16px}
-.pw{position:relative}
-.pw input{padding-right:52px}
-.toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 8px}
-.row{display:flex;justify-content:flex-end;margin:-6px 0 18px}
-.row a{font-size:13px;color:var(--navy);text-decoration:none}
-.btn{width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:600;cursor:pointer}
-.btn:hover{background:#0f4fa0}
-.msg{min-height:18px;font-size:13px;color:var(--danger);margin:10px 0 0}
-.alt{text-align:center;font-size:14px;color:var(--muted);margin:18px 0 0}
-.alt a{color:var(--navy);font-weight:600;text-decoration:none}
-.note{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0}
+  :root{
+    --bg:#f7f5f0; --surface:#fff; --surface-2:#fbfaf7; --surface-3:#f1ede4;
+    --border:rgba(16,24,40,.10); --border-strong:rgba(16,24,40,.18);
+    --text:#121b2e; --text-2:#3d4a63; --text-3:#6b7689;
+    --accent:#0a3d8a; --accent-2:#072c63; --accent-soft:#e8effb;
+    --gold:#ef7f18;
+    --ok:#1d7a52; --ok-soft:#e6f4ec; --bad:#b23b3b; --bad-soft:#fbeaea;
+    --shadow-md:0 8px 24px -12px rgba(16,26,43,.24);
+    --shadow-lg:0 30px 70px -34px rgba(16,26,43,.5);
+    --r-md:12px; --r-lg:16px; --r-xl:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",sans-serif; color:var(--text);
+    background:radial-gradient(900px 520px at 12% -8%, rgba(10,61,138,.12), transparent 60%), var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{min-height:100vh; display:grid; grid-template-columns:1.05fr .95fr; padding:16px; gap:16px}
+  /* left brand panel */
+  .brandpane{
+    border-radius:var(--r-xl); padding:38px 40px; color:#fff; position:relative; overflow:hidden;
+    background:linear-gradient(155deg,#0f4fa0 0%,#0a3d8a 55%,#06254f 100%);
+    display:flex; flex-direction:column; justify-content:space-between; box-shadow:var(--shadow-lg);
+  }
+  .brandpane:after{
+    content:""; position:absolute; width:520px; height:520px; right:-160px; top:-180px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(239,127,24,.22), transparent 62%);
+  }
+  .logo{display:flex; align-items:center; gap:11px; font-weight:800; font-size:19px; letter-spacing:-.02em}
+  .logo i{
+    width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.14);
+    display:grid;place-items:center;border:1px solid rgba(255,255,255,.22); font-style:normal;
+  }
+  .brandpane h2{margin:34px 0 12px; font-size:31px; line-height:1.24; letter-spacing:-.03em; max-width:15ch}
+  .brandpane p{margin:0; font-size:13.6px; line-height:1.65; color:rgba(255,255,255,.78); max-width:34ch}
+  .facts{display:grid; gap:10px; margin-top:30px; position:relative; z-index:1}
+  .fact{display:flex; gap:10px; align-items:flex-start; font-size:12.8px; color:rgba(255,255,255,.9)}
+  .fact b{font-weight:700}
+  .tick{
+    flex:0 0 18px; width:18px;height:18px;border-radius:6px;background:rgba(239,127,24,.28);
+    display:grid;place-items:center; font-size:10px; margin-top:1px; color:#fff;
+  }
+  .brandfoot{font:500 10.5px/1.6 "Azeret Mono",monospace; color:rgba(255,255,255,.55); letter-spacing:.05em}
+  /* right form pane */
+  .formpane{display:flex; align-items:center; justify-content:center; padding:24px}
+  .card{width:100%; max-width:404px}
+  .card h1{margin:0 0 6px; font-size:26px; letter-spacing:-.03em}
+  .sub{margin:0 0 22px; font-size:13px; color:var(--text-3); line-height:1.55}
+  .sub b{color:var(--text-2)}
+  .btn{
+    width:100%; border:0; border-radius:var(--r-md); padding:12px 16px; cursor:pointer;
+    font:700 13.5px/1 inherit; color:#fff; background:linear-gradient(150deg,var(--accent),var(--accent-2));
+    box-shadow:0 12px 24px -16px rgba(10,61,138,.95); transition:transform .15s ease, filter .15s ease;
+    display:block; text-align:center; text-decoration:none; line-height:44px;
+  }
+  .btn:hover{transform:translateY(-1px); filter:brightness(1.05)}
+  .hint{margin:12px 0 0; text-align:center; font-size:12.5px; color:var(--text-3); line-height:1.45}
+  .hint a{color:var(--accent); font-weight:600; text-decoration:none}
+  .hint a:hover{text-decoration:underline}
+  .pwr{margin:22px 0 0; text-align:center; font:500 10.5px/1 "Azeret Mono",monospace; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--text-3)}
+  .pwr b{color:var(--text-2); font-weight:600}
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr; padding:0}
+    .brandpane{display:none}
+    .formpane{padding:28px 20px; align-items:flex-start}
+  }
 </style>
 </head>
 <body>
-<main class="card">
-  <a class="brand" href="../../index.html">
-    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a3d8a"/><path d="M9 20.5a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.4A3.6 3.6 0 0 1 22.4 20.5z" fill="#ef7f18"/></svg>
-    OnDrive
-  </a>
-
-  <h1>Sign in</h1>
-  <p class="sub">Sign in to your OnDrive account.</p>
-
-  <form id="signin-form" novalidate>
-    <div class="field">
-      <label for="identifier">Eyemail, recovery email, or mobile</label>
-      <input id="identifier" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="name@eyemail.in" required>
-    </div>
-    <div class="field">
-      <label for="password">Password</label>
-      <div class="pw">
-        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="64" required>
-        <button type="button" class="toggle" id="toggle-password" aria-label="Show password">Show</button>
+<div class="wrap">
+  <section class="brandpane">
+    <div class="logo"><i>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20.5a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.4A3.6 3.6 0 0 1 22.4 20.5z" transform="translate(-3 -4)"/></svg>
+    </i> OnDrive</div>
+    <div>
+      <h2>Your files, in one place.</h2>
+      <p>One place for your files and folders, and the same files on every device.</p>
+      <div class="facts">
+        <div class="fact"><span class="tick">&#10003;</span><span><b>10 GB free</b> &mdash; files, photos and folders kept together</span></div>
+        <div class="fact"><span class="tick">&#10003;</span><span><b>One account</b> &mdash; your Indo Account signs you in to every Indo app</span></div>
+        <div class="fact"><span class="tick">&#10003;</span><span><b>Built in India</b> &mdash; made and run by Indo Workspace</span></div>
       </div>
     </div>
-    <div class="row"><a href="#">Forgot password?</a></div>
-    <button class="btn" type="submit">Sign in</button>
-    <p class="msg" id="message" role="status" aria-live="polite"></p>
-  </form>
+    <div class="brandfoot">ONDRIVE &middot; CLOUD STORAGE</div>
+  </section>
 
-  <p class="alt">New to OnDrive? <a href="../signup/">Create account</a></p>
-  <p class="note">You sign in with your Indo Account.</p>
-</main>
+  <section class="formpane">
+    <div class="card">
+      <h1>Sign in</h1>
+      <p class="sub">Sign in to OnDrive with your <b>Indo Account</b>.</p>
 
-<script>
-(function () {
-  var pw = document.getElementById('password');
-  var toggle = document.getElementById('toggle-password');
-  toggle.addEventListener('click', function () {
-    var show = pw.type === 'password';
-    pw.type = show ? 'text' : 'password';
-    toggle.textContent = show ? 'Hide' : 'Show';
-    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-  });
+      <a class="btn" href="https://indoaccount.indoworkspace.in/frontend/login/?next=https%3A%2F%2Fondrive.indoworkspace.in%2F&amp;kind=personal&amp;handoff_app=ONDRIVE">Sign in</a>
+      <p class="hint">New here? <a href="https://indoaccount.indoworkspace.in/frontend/signup/?next=https%3A%2F%2Fondrive.indoworkspace.in%2F&amp;kind=personal&amp;handoff_app=ONDRIVE">Create your Indo Account</a></p>
 
-  document.getElementById('signin-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var id = document.getElementById('identifier').value.trim();
-    var pass = pw.value;
-    var msg = document.getElementById('message');
-    if (!id) { msg.textContent = 'Enter your Eyemail, recovery email or mobile.'; return; }
-    if (!pass) { msg.textContent = 'Enter your password.'; return; }
-    msg.textContent = 'Sign-in is not connected yet.';
-  });
-})();
-</script>
+      <p class="pwr">Powered by <b>Indo Workspace</b></p>
+    </div>
+  </section>
+</div>
 </body>
 </html>
