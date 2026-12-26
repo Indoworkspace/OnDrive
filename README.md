@@ -9,25 +9,24 @@ OnDrive — cloud storage by Indo Workspace. This repo holds the OnDrive landing
 OnDrive/
 │
 ├── web/                          <- everything that runs on the web
-│   └── landing/                  <- the landing page served at ondrive.indoworkspace.in
-│       ├── index.html            <- the page
-│       ├── 404.html              <- shown for any missing URL
-│       ├── robots.txt            <- tells search engines what to crawl
-│       └── sitemap.xml           <- list of pages, for search engines
+│   ├── index.html                <- the landing page, served at ondrive.indoworkspace.in
+│   ├── 404.html                  <- shown for any missing URL
+│   ├── robots.txt                <- tells search engines what to crawl
+│   └── sitemap.xml               <- list of pages, for search engines
 │
 ├── native/                       <- the native (Android) app code
 │
-├── .github/workflows/pages.yml   <- publishes web/landing to GitHub Pages on every push
+├── .github/workflows/pages.yml   <- publishes web to GitHub Pages on every push
 └── CNAME                         <- custom domain: ondrive.indoworkspace.in
 ```
 
 ## How it is published
 
-The GitHub Actions workflow at `.github/workflows/pages.yml` uploads `web/landing` as the
+The GitHub Actions workflow at `.github/workflows/pages.yml` uploads `web` as the
 Pages artifact on every push to `main` that touches it. So:
 
-- `web/landing/index.html` is served at `https://ondrive.indoworkspace.in/`
-- any file in `web/landing/` is served at `https://ondrive.indoworkspace.in/<file>`
+- `web/index.html` is served at `https://ondrive.indoworkspace.in/`
+- any file in `web/` is served at `https://ondrive.indoworkspace.in/<file>`
 
 GitHub Pages source must stay on **GitHub Actions** (Settings → Pages → Build and deployment →
 Source). With a custom Actions workflow the `CNAME` file is ignored — the domain is kept in
