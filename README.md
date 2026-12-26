@@ -12,7 +12,10 @@ OnDrive/
 │   ├── index.html                <- the landing page, served at ondrive.indoworkspace.in
 │   ├── 404.html                  <- shown for any missing URL
 │   ├── robots.txt                <- tells search engines what to crawl
-│   └── sitemap.xml               <- list of pages, for search engines
+│   ├── sitemap.xml               <- list of pages, for search engines
+│   └── authentication/           <- sign in and account creation
+│       ├── login.html            <- Sign in page
+│       └── signup.html           <- Create account page
 │
 ├── native/                       <- the native (Android) app code
 │

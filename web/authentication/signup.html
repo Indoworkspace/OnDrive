@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account · OnDrive</title>
+<meta name="description" content="Create your OnDrive account.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a3d8a'/%3E%3Cpath d='M9 20.5a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.4A3.6 3.6 0 0 1 22.4 20.5z' fill='%23ef7f18'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0a3d8a;--kesari:#ef7f18;--bg:#f7f5f0;--surface:#fff;--text:#121b2e;--muted:#5b6478;--border:#e3e8f0;--danger:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);display:grid;place-items:center;padding:24px}
+.card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--navy);text-decoration:none;margin-bottom:22px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:#fff;color:var(--text)}
+input:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.field{margin-bottom:16px}
+.pw{position:relative}
+.pw input{padding-right:52px}
+.toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 8px}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:4px 0 18px}
+.agree input{width:auto;margin-top:2px}
+.agree a{color:var(--navy);text-decoration:none}
+.btn{width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:600;cursor:pointer}
+.btn:hover{background:#0f4fa0}
+.msg{min-height:18px;font-size:13px;color:var(--danger);margin:10px 0 0}
+.alt{text-align:center;font-size:14px;color:var(--muted);margin:18px 0 0}
+.alt a{color:var(--navy);font-weight:600;text-decoration:none}
+.note{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <a class="brand" href="../index.html">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a3d8a"/><path d="M9 20.5a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.4A3.6 3.6 0 0 1 22.4 20.5z" fill="#ef7f18"/></svg>
+    OnDrive
+  </a>
+
+  <h1>Create account</h1>
+  <p class="sub">Your files and folders, in one place.</p>
+
+  <form id="signup-form" novalidate>
+    <div class="field">
+      <label for="fullname">Full name</label>
+      <input id="fullname" name="fullname" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@eyemail.in" required>
+    </div>
+    <div class="field">
+      <label for="mobile">Mobile number</label>
+      <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number">
+      <p class="hint">Used for recovery.</p>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="pw">
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="64" required>
+        <button type="button" class="toggle" id="toggle-password" aria-label="Show password">Show</button>
+      </div>
+      <p class="hint">At least 8 characters.</p>
+    </div>
+    <div class="field">
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" maxlength="64" required>
+    </div>
+
+    <label class="agree">
+      <input type="checkbox" id="agree" required>
+      <span>I agree to the <a href="#">Terms</a> and the <a href="#">Privacy Policy</a>.</span>
+    </label>
+
+    <button class="btn" type="submit">Create account</button>
+    <p class="msg" id="message" role="status" aria-live="polite"></p>
+  </form>
+
+  <p class="alt">Already have an account? <a href="login.html">Sign in</a></p>
+  <p class="note">Your OnDrive account is an Indo Account.</p>
+</main>
+
+<script>
+(function () {
+  var pw = document.getElementById('password');
+  var toggle = document.getElementById('toggle-password');
+  toggle.addEventListener('click', function () {
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    toggle.textContent = show ? 'Hide' : 'Show';
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  document.getElementById('signup-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('message');
+    var name = document.getElementById('fullname').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var mobile = document.getElementById('mobile').value.trim();
+    var pass = pw.value;
+    var confirm = document.getElementById('confirm').value;
+    var agree = document.getElementById('agree').checked;
+
+    if (!name) { msg.textContent = 'Enter your full name.'; return; }
+    if (!email) { msg.textContent = 'Enter your email.'; return; }
+    if (mobile && !/^\d{10}$/.test(mobile)) { msg.textContent = 'Enter a 10-digit mobile number.'; return; }
+    if (pass.length < 8) { msg.textContent = 'Password must be at least 8 characters.'; return; }
+    if (pass !== confirm) { msg.textContent = 'The two passwords do not match.'; return; }
+    if (!agree) { msg.textContent = 'Please accept the Terms and Privacy Policy.'; return; }
+    msg.textContent = 'Account creation is not connected yet.';
+  });
+})();
+</script>
+</body>
+</html>
