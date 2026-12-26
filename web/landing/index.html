@@ -154,7 +154,7 @@ a:hover{text-decoration:underline}
 
 /* ---------- TRUST STRIP ---------- */
 .trust{background:var(--navy);color:#dbe3ef;padding:0}
-.trust__inner{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center;padding:22px 0}
+.trust__inner{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center;padding:22px 24px}
 .trust__item{display:flex;align-items:center;gap:11px;font-size:14.5px}
 .trust__item svg{width:18px;height:18px;stroke:var(--gold-2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .trust__item b{color:#fff;font-weight:600}
@@ -261,6 +261,7 @@ footer{background:var(--navy);color:#a9b7cd;padding:44px 0 30px}
 }
 @media (max-width:620px){
   .grid--3,.apps-grid--3{grid-template-columns:1fr}
+  .trust__inner{justify-content:flex-start;gap:14px 26px;padding:24px 18px}
   .sec{padding:52px 0}
   .hero{padding:52px 0 40px}
   .nav__inner{padding:12px 18px}
