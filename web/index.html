@@ -137,6 +137,7 @@ a:hover{text-decoration:underline}
 .hero__meta{display:flex;flex-wrap:wrap;gap:10px}
 .pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.4px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);padding:6px 12px;border-radius:8px;box-shadow:var(--shadow-sm)}
 .pill svg{width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pill--beta{background:var(--gold-dim);border-color:rgba(239,127,24,0.28);color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:1.2px}
 
 /* hero card — navy snapshot, same as indoworkspace.in */
 .snap{background:linear-gradient(155deg,var(--navy),var(--navy-2));color:#dfe6f1;border-radius:18px;padding:30px 30px 26px;box-shadow:var(--shadow-lg);border:1px solid rgba(239,127,24,0.22)}
@@ -309,6 +310,7 @@ footer{background:var(--navy);color:#a9b7cd;padding:44px 0 30px}
           <a class="btn btn--ghost" href="/auth/login/">Sign in</a>
         </div>
         <div class="hero__meta reveal" style="--i:4">
+          <span class="pill pill--beta">Beta version</span>
           <span class="pill"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Cloud storage</span>
           <span class="pill"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Files &amp; folders</span>
           <span class="pill"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Made in India</span>
